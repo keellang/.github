@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Try Keel in the Browser Playground
+    url: https://keellang.github.io/playground/
+    about: Reproduce snippets directly in the self-hosted wasm32-wasip1 Playground.
+  - name: Keel Language Specification & Docs
+    url: https://github.com/keellang/keel/blob/main/docs/spec.md
+    about: Check the 5-Axis Core specification, roadmap, and invariants ledger.

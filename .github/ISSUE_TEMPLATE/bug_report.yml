@@ -1,0 +1,67 @@
+name: Bug Report
+description: Report a bug in Keel (compiler, runtime, std, playground, or ecosystem package)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include a minimal `.keel` reproducer whenever possible.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Concise description of what went wrong and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Keel Version
+      description: Output of `keel --version` (or commit SHA / package version).
+      placeholder: "keel 1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform & Architecture
+      options:
+        - Linux x86_64
+        - macOS arm64 (Apple Silicon)
+        - macOS x86_64
+        - Windows x64
+        - Browser Playground (wasm32-wasip1)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Execution Backend / Component
+      options:
+        - Native LLVM (--run-native / keel build)
+        - WebAssembly (--run-wasm / --emit-wasm)
+        - IR Evaluator (--eval)
+        - Type Checker / Frontend / IR Validator
+        - Package Manager / CLI
+        - LSP (keel lsp)
+        - Standard Library (std)
+        - Formal Proofs (proofs/)
+        - Ecosystem Package (keel-ssg / keel-web / keel-contract / keel-vscode)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducer
+      description: Paste a minimal `.keel` snippet or commands to reproduce (or a Playground Share URL).
+      render: keel
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual Output / Logs
+      description: Exact compiler diagnostic, exit code, or panic trace (`KEEL_RT_BACKTRACE=1`).
+      render: shell

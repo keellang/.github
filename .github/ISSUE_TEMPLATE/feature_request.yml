@@ -1,0 +1,40 @@
+name: Feature / Enhancement Proposal
+description: Propose an improvement, library addition, or post-1.0 experiment
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: Keel Core maintains **five strictly orthogonal axes**, `{Data, Sendable}` capability predicates, the 3 Uniform Laws of `scoped`, and `KEEL_NATIVE_ABI_VERSION 1`. Please indicate whether your proposal lives in a library/tool or touches Core/ABI/proofs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+      description: What concrete workflow or limitation does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Sketch the API, CLI surface, or behavior with a short `.keel` example if applicable.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Target Scope
+      options:
+        - Ecosystem / Out-of-Core Package (zero Core change)
+        - Standard Library (std)
+        - Compiler / CLI / LSP / Optimizer
+        - Core Language / ABI (requires spec & formal proof alignment)
+        - Documentation / Website / Playground
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What existing Core/std idioms or external packages did you evaluate?
