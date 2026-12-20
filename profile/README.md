@@ -1,10 +1,24 @@
-# Keel
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/keellang/keel/main/assets/logo-dark.svg" />
+    <img src="https://raw.githubusercontent.com/keellang/keel/main/assets/logo.svg" alt="Keel Enso Mon Logo" height="96" />
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/keellang/keel/main/assets/mascot.png" alt="Keel Albatross Mascot" height="96" />
+</p>
 
-**Keel v1.0.0** — a GC-first, statically typed, immutable-by-default programming language built around **five strictly orthogonal axes**, backed by a **zero-OCaml self-hosted compiler** (LLVM + WebAssembly) and **58 machine-checked Rocq/Iris/CompCert/VST proofs** (`Admitted = 0`).
+<h1 align="center">Keel</h1>
 
-- **Website & Browser Playground:** [keellang.github.io](https://keellang.github.io)
-- **Downloads:** [Keel v1.0.0 Releases](https://github.com/keellang/keel/releases/tag/v1.0.0) (Windows x64, macOS arm64, Linux x86_64)
-- **License:** MIT
+<p align="center">
+  <strong>Keel v1.0.0</strong> — a GC-first, statically typed, immutable-by-default programming language built around <strong>five strictly orthogonal axes</strong>, backed by a <strong>zero-OCaml self-hosted compiler</strong> (LLVM + WebAssembly) and <strong>58 machine-checked Rocq/Iris/CompCert/VST proofs</strong> (<code>Admitted = 0</code>).
+</p>
+
+<p align="center">
+  <a href="https://keellang.github.io">Website &amp; Wabi-Sabi Playground</a> ·
+  <a href="https://github.com/keellang/keel/releases/tag/v1.0.0">Download v1.0.0</a> ·
+  <a href="https://github.com/keellang/keel/blob/main/docs/spec.md">Language Spec</a> ·
+  <a href="https://github.com/keellang/keel/blob/main/LICENSE">MIT License</a>
+</p>
 
 ## Repositories
 
