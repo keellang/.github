@@ -17,7 +17,7 @@
   <a href="https://keellang.github.io">Website &amp; Wabi-Sabi Playground</a> ·
   <a href="https://github.com/keellang/keel/releases/tag/v1.2.0">Download v1.2.0</a> ·
   <a href="https://github.com/keellang/keel/blob/main/docs/spec.md">Language Spec</a> ·
-  <a href="https://github.com/keellang/keel/blob/main/LICENSE">MIT License</a>
+  <a href="https://github.com/keellang/keel/blob/main/LICENSE">MITNC-1.0 License</a>
 </p>
 
 ## Repositories (Single Responsibility)
