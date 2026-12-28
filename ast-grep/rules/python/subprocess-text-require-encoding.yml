@@ -1,7 +1,7 @@
 id: py-subprocess-text-require-encoding
 language: python
 severity: error
-message: "subprocess call with text=True/universal_newlines=True must pass explicit encoding=\"utf-8\""
+message: "subprocess call with text=True/universal_newlines=True must pass explicit UTF-8 encoding=\"utf-8\""
 note: "Windows locale defaults (cp950/cp1252) corrupt UTF-8 tool output unless encoding=\"utf-8\" is set. Mirrors keel-lang LG-018."
 rule:
   any:
@@ -20,14 +20,25 @@ rule:
             - has:
                 field: value
                 kind: "true"
-      - not:
-          has:
-            kind: keyword_argument
-            all:
-              - has:
+      - any:
+          - not:
+              has:
+                kind: keyword_argument
+                has:
                   field: name
                   regex: "^encoding$"
-              - not:
-                  has:
-                    field: value
-                    kind: none
+          - has:
+              kind: keyword_argument
+              all:
+                - has:
+                    field: name
+                    regex: "^encoding$"
+                - any:
+                    - has:
+                        field: value
+                        kind: "none"
+                    - has:
+                        field: value
+                        kind: string
+                        not:
+                          regex: "(?i)^['\"]utf-?8(?:-sig)?['\"]$"

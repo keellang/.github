@@ -6,6 +6,10 @@ valid:
         steps:
           - run: python3 scripts/test.py --jobs 1
           - run: python3 scripts/test.py --jobs "$(python3 scripts/host_jobs.py)"
+          - run: echo "avoid --jobs 8"
+          - run: |
+              # do not pass --jobs 8
+              python3 scripts/test.py
 invalid:
   - |
     jobs:
@@ -51,6 +55,14 @@ valid:
         steps:
           - uses: actions/download-artifact@v4
           - run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY"
+  - |
+    jobs:
+      publish:
+        env:
+          GH_REPO: ${{ github.repository }}
+        steps:
+          - uses: actions/download-artifact@v4
+          - run: gh release create "$TAG"
 invalid:
   - |
     jobs:
@@ -58,6 +70,14 @@ invalid:
         steps:
           - uses: actions/download-artifact@v4
           - run: gh release view "$TAG"
+  - |
+    jobs:
+      publish:
+        steps:
+          - uses: actions/download-artifact@v4
+          - run: |
+              gh issue list --repo keellang/keel
+              gh release create "$TAG"
 ---
 id: ci-keel-test-locked-needs-fetch
 valid:
@@ -74,3 +94,10 @@ invalid:
       test:
         steps:
           - run: keel test --locked
+  - |
+    jobs:
+      test:
+        steps:
+          - run: |
+              keel test --locked
+              keel fetch

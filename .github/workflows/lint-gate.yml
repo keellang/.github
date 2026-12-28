@@ -9,7 +9,7 @@ on:
         default: "main"
         type: string
       run_local_config:
-        description: "Also run repo-local sgconfig.yml if present"
+        description: "Also run repo-local sgconfig.yml and its rule tests if present"
         required: false
         default: true
         type: boolean
@@ -49,19 +49,30 @@ jobs:
           npm install --no-save --global "@ast-grep/cli@${{ inputs.ast_grep_version }}"
           ast-grep --version
 
-      - name: Run shared org ast-grep rules
+      - name: Run shared org ast-grep rules (including .github workflows)
         shell: bash
         run: |
           set -euo pipefail
-          ast-grep scan --config .keel-org-rules/ast-grep/sgconfig.yml .
+          targets=(.)
+          if [ -d .github ]; then
+            targets+=(.github)
+          fi
+          ast-grep scan --config .keel-org-rules/ast-grep/sgconfig.yml "${targets[@]}"
 
-      - name: Run repo-local ast-grep rules
+      - name: Run repo-local ast-grep tests and rules
         if: inputs.run_local_config == true
         shell: bash
         run: |
           set -euo pipefail
           if [ -f sgconfig.yml ]; then
-            ast-grep scan --config sgconfig.yml .
+            if grep -qE '^\s*testConfigs:' sgconfig.yml; then
+              ast-grep test --config sgconfig.yml --skip-snapshot-tests
+            fi
+            targets=(.)
+            if [ -d .github ]; then
+              targets+=(.github)
+            fi
+            ast-grep scan --config sgconfig.yml "${targets[@]}"
           else
             echo "No repo-local sgconfig.yml; skipping."
           fi

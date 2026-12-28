@@ -4,7 +4,7 @@ severity: error
 files:
   - ".github/workflows/**/*.yml"
   - ".github/workflows/**/*.yaml"
-message: "Checkout-less job invoking `gh release` must pass `--repo \"$GITHUB_REPOSITORY\"` or set `GH_REPO`"
+message: "Checkout-less job invoking `gh release` must pass `--repo \"$GITHUB_REPOSITORY\"` on the release command or set `GH_REPO`"
 note: "Without actions/checkout, gh cannot infer the repository from .git (keellang/keel#40)."
 rule:
   kind: block_mapping_pair
@@ -22,4 +22,8 @@ rule:
     - not:
         has:
           field: value
-          regex: "actions/checkout|GH_REPO|--repo\\b|-R\\b"
+          regex: "\\bgh\\s+release\\s+(?:view|create|upload|edit|delete)\\b[^\\r\\n]*(?:--repo\\b|-R\\b)"
+    - not:
+        has:
+          field: value
+          regex: "actions/checkout|\\bGH_REPO\\b"

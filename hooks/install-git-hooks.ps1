@@ -10,5 +10,8 @@ $repos = Get-ChildItem -Path $ProjectsRoot -Directory -Filter 'keel*' | Where-Ob
 
 foreach ($r in $repos) {
   git -C $r.FullName config --local core.hooksPath $HooksDir
+  if ($LASTEXITCODE -ne 0) {
+    throw "git config core.hooksPath failed on $($r.Name) (exit $LASTEXITCODE)"
+  }
   Write-Output ("Configured core.hooksPath -> {0} on {1}" -f $HooksDir, $r.Name)
 }

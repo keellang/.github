@@ -10,24 +10,29 @@ invalid:
 id: py-subprocess-text-require-encoding
 valid:
   - subprocess.run(["echo", "hi"], text=True, encoding="utf-8", timeout=10)
-  - subprocess.check_output(["echo", "hi"], text=True, encoding="utf-8")
-  - subprocess.Popen(["echo", "hi"], text=True, encoding="utf-8")
+  - subprocess.check_output(["echo", "hi"], text=True, encoding="utf8")
+  - subprocess.Popen(["echo", "hi"], text=True, encoding=enc_var)
   - subprocess.run(["echo", "hi"], capture_output=True, timeout=10)
 invalid:
   - subprocess.run(["echo", "hi"], text=True, timeout=10)
   - subprocess.run(["echo", "hi"], universal_newlines=True, timeout=10)
   - subprocess.check_output(["echo", "hi"], text=True)
   - subprocess.Popen(["echo", "hi"], text=True, encoding=None)
+  - subprocess.run(["echo", "hi"], text=True, encoding="ascii", timeout=10)
 ---
 id: py-path-io-require-encoding
 valid:
   - p.read_text(encoding="utf-8")
+  - p.read_text("utf-8")
   - p.write_text("hi", encoding="utf-8")
+  - p.write_text("hi", "utf-8")
   - (root / "a.txt").read_text(encoding="utf-8", errors="replace")
 invalid:
   - p.read_text()
   - p.write_text("hi")
   - p.read_text(encoding=None)
+  - p.read_text(encoding="cp1252")
+  - p.write_text("hi", "latin-1")
 ---
 id: py-urlopen-require-timeout
 valid:

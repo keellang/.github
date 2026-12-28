@@ -1,9 +1,10 @@
 id: js-no-settimeout-int32-overflow
 valid:
   - setTimeout(fn, 1000)
-  - setTimeout(fn, 2147483647)
+  - setTimeout(fn, 2147483647, extraArg)
 invalid:
   - setTimeout(fn, 2147483648)
+  - setTimeout(fn, 2147483648, arg1, arg2)
   - setTimeout(fn, 9999999999)
 ---
 id: js-no-noop-replace
