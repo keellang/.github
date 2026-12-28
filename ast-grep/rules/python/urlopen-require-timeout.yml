@@ -1,0 +1,22 @@
+id: py-urlopen-require-timeout
+language: python
+severity: error
+message: "urllib.request.urlopen() must pass an explicit non-None timeout="
+note: "Network calls without timeout can hang indefinitely in CI or agent sessions."
+rule:
+  any:
+    - pattern: urllib.request.urlopen($$$)
+    - pattern: urlopen($$$)
+  has:
+    field: arguments
+    not:
+      has:
+        kind: keyword_argument
+        all:
+          - has:
+              field: name
+              regex: "^timeout$"
+          - not:
+              has:
+                field: value
+                kind: none

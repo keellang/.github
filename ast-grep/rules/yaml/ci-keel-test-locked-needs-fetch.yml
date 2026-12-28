@@ -1,0 +1,24 @@
+id: ci-keel-test-locked-needs-fetch
+language: yaml
+severity: error
+files:
+  - ".github/workflows/**/*.yml"
+  - ".github/workflows/**/*.yaml"
+message: "CI job running `keel test --locked` must run `keel fetch` before it to populate locked git deps"
+rule:
+  kind: block_mapping_pair
+  inside:
+    kind: block_mapping_pair
+    has:
+      field: key
+      regex: "^jobs$"
+    stopBy:
+      kind: block_mapping_pair
+  all:
+    - has:
+        field: value
+        regex: "\\bkeel\\s+test\\b[^\\r\\n]*--locked\\b"
+    - not:
+        has:
+          field: value
+          regex: "(?s)\\bkeel\\s+fetch\\b.*\\bkeel\\s+test\\b[^\\r\\n]*--locked\\b"

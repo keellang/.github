@@ -1,0 +1,72 @@
+id: py-path-io-require-encoding
+language: python
+severity: error
+message: "Path.read_text()/write_text() must pass explicit UTF-8 encoding (e.g. encoding=\"utf-8\") for Windows portability"
+note: "Without UTF-8 encoding, Windows defaults to legacy OEM/ANSI codepages and corrupts UTF-8 files."
+rule:
+  any:
+    - pattern: $P.read_text()
+    - all:
+        - pattern: $P.read_text($$$)
+        - has:
+            field: arguments
+            any:
+              - has:
+                  kind: keyword_argument
+                  all:
+                    - has:
+                        field: name
+                        regex: "^encoding$"
+                    - any:
+                        - has:
+                            field: value
+                            kind: "none"
+                        - has:
+                            field: value
+                            kind: string
+                            not:
+                              regex: "(?i)^['\"]utf-?8(?:-sig)?['\"]$"
+              - all:
+                  - not:
+                      has:
+                        kind: keyword_argument
+                        has:
+                          field: name
+                          regex: "^encoding$"
+                  - not:
+                      has:
+                        nthChild: 1
+                        kind: string
+                        regex: "(?i)^['\"]utf-?8(?:-sig)?['\"]$"
+    - all:
+        - pattern: $P.write_text($$$)
+        - has:
+            field: arguments
+            any:
+              - has:
+                  kind: keyword_argument
+                  all:
+                    - has:
+                        field: name
+                        regex: "^encoding$"
+                    - any:
+                        - has:
+                            field: value
+                            kind: "none"
+                        - has:
+                            field: value
+                            kind: string
+                            not:
+                              regex: "(?i)^['\"]utf-?8(?:-sig)?['\"]$"
+              - all:
+                  - not:
+                      has:
+                        kind: keyword_argument
+                        has:
+                          field: name
+                          regex: "^encoding$"
+                  - not:
+                      has:
+                        nthChild: 2
+                        kind: string
+                        regex: "(?i)^['\"]utf-?8(?:-sig)?['\"]$"

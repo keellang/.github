@@ -1,0 +1,20 @@
+id: py-subprocess-require-timeout
+language: python
+severity: error
+message: "subprocess.run() must pass a non-None timeout= to prevent hung CI/agent tasks"
+note: "Add timeout=<seconds> (e.g. timeout=60). Mirrors keel-lang LG-018."
+rule:
+  pattern: subprocess.run($$$)
+  has:
+    field: arguments
+    not:
+      has:
+        kind: keyword_argument
+        all:
+          - has:
+              field: name
+              regex: "^timeout$"
+          - not:
+              has:
+                field: value
+                kind: none

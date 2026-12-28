@@ -1,0 +1,25 @@
+id: ci-no-clear-msbuildsdkspath
+language: yaml
+severity: error
+files:
+  - ".github/workflows/**/*.yml"
+  - ".github/workflows/**/*.yaml"
+message: "Clearing MSBuildSDKsPath breaks .NET SDK resolution (MSB4236) on self-hosted Windows runners"
+rule:
+  any:
+    - kind: block_mapping_pair
+      all:
+        - has:
+            field: key
+            regex: "^MSBuildSDKsPath$"
+        - has:
+            field: value
+            regex: "^[\"']{0,2}$"
+    - kind: block_mapping_pair
+      all:
+        - has:
+            field: key
+            regex: "^run$"
+        - has:
+            field: value
+            regex: "MSBuildSDKsPath\\s*=\\s*(?:[\"']{2}|\\r?\\n|$)"

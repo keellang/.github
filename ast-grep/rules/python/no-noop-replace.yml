@@ -1,0 +1,6 @@
+id: py-no-noop-replace
+language: python
+severity: warning
+message: "No-op .replace($A, $A) replaces a string with itself"
+rule:
+  pattern: $X.replace($A, $A)
