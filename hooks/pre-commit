@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+set -eu
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+PY=""
+if [ -x "/c/Users/${USERNAME:-user}/scoop/apps/python/current/python.exe" ]; then
+  PY="/c/Users/${USERNAME:-user}/scoop/apps/python/current/python.exe"
+elif command -v python3 >/dev/null 2>&1; then
+  PY="$(command -v python3)"
+elif command -v python >/dev/null 2>&1; then
+  PY="$(command -v python)"
+fi
+if [ -z "$PY" ]; then
+  echo "keel-gate pre-commit: python not found; skipping" >&2
+  exit 0
+fi
+exec "$PY" "$SCRIPT_DIR/keel_gate.py" --mode git-pre-commit

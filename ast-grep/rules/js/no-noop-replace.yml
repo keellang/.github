@@ -1,0 +1,8 @@
+id: js-no-noop-replace
+language: javascript
+severity: warning
+message: "No-op .replace($A, $A) replaces a string with itself"
+rule:
+  any:
+    - pattern: $X.replace($A, $A)
+    - pattern: $X.replaceAll($A, $A)

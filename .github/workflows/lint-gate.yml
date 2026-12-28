@@ -1,0 +1,67 @@
+name: Reusable Ast-Grep Lint Gate
+
+on:
+  workflow_call:
+    inputs:
+      org_rules_ref:
+        description: "Ref of keellang/.github to pull shared ast-grep rules from"
+        required: false
+        default: "main"
+        type: string
+      run_local_config:
+        description: "Also run repo-local sgconfig.yml if present"
+        required: false
+        default: true
+        type: boolean
+      ast_grep_version:
+        description: "ast-grep CLI version"
+        required: false
+        default: "0.51.4"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  ast-grep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout shared keellang/.github rules
+        uses: actions/checkout@v4
+        with:
+          repository: keellang/.github
+          ref: ${{ inputs.org_rules_ref }}
+          path: .keel-org-rules
+          sparse-checkout: |
+            ast-grep
+          persist-credentials: false
+
+      - name: Install ast-grep
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --global "@ast-grep/cli@${{ inputs.ast_grep_version }}"
+          ast-grep --version
+
+      - name: Run shared org ast-grep rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          ast-grep scan --config .keel-org-rules/ast-grep/sgconfig.yml .
+
+      - name: Run repo-local ast-grep rules
+        if: inputs.run_local_config == true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f sgconfig.yml ]; then
+            ast-grep scan --config sgconfig.yml .
+          else
+            echo "No repo-local sgconfig.yml; skipping."
+          fi

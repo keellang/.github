@@ -1,0 +1,25 @@
+id: ci-gh-release-require-repo
+language: yaml
+severity: error
+files:
+  - ".github/workflows/**/*.yml"
+  - ".github/workflows/**/*.yaml"
+message: "Checkout-less job invoking `gh release` must pass `--repo \"$GITHUB_REPOSITORY\"` or set `GH_REPO`"
+note: "Without actions/checkout, gh cannot infer the repository from .git (keellang/keel#40)."
+rule:
+  kind: block_mapping_pair
+  inside:
+    kind: block_mapping_pair
+    has:
+      field: key
+      regex: "^jobs$"
+    stopBy:
+      kind: block_mapping_pair
+  all:
+    - has:
+        field: value
+        regex: "\\bgh\\s+release\\s+(?:view|create|upload|edit|delete)\\b"
+    - not:
+        has:
+          field: value
+          regex: "actions/checkout|GH_REPO|--repo\\b|-R\\b"
